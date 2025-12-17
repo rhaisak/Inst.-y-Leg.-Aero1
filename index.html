@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Instituciones y Legislación Aeronáutica – Test</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f4f4f4;padding:20px}
+.container{max-width:950px;margin:auto;background:#fff;padding:20px;border-radius:8px}
+h1{text-align:center}
+.question{margin-bottom:18px}
+.options button{display:block;width:100%;margin:4px 0;padding:10px;border:1px solid #ccc;border-radius:5px;cursor:pointer;background:#eee;text-align:left}
+.options button.correct{background:#c8f7c5;border-color:#2ecc71}
+.options button.wrong{background:#f7c5c5;border-color:#e74c3c}
+.explanation{font-size:.9em;margin-top:5px}
+#score{font-weight:bold;margin:15px 0}
+#final{display:none;text-align:center}
+#finish{background:#333;color:#fff;padding:10px 20px;border:none;border-radius:5px;cursor:pointer}
+</style>
+</head>
+
+<body>
+<div class="container">
+<h1>Instituciones y Legislación Aeronáutica – Test Examen</h1>
+<div id="score">Aciertos: 0 | Errores: 0</div>
+<div id="quiz"></div>
+<button id="finish" onclick="finishTest()">Finalizar test</button>
+<div id="final"></div>
+</div>
+
+<script>
+const questions = [
+{q:"1. La OACI es un organismo:",a:["Privado","Regional","Especializado de la ONU","Dependiente de IATA"],c:2,e:"OACI es agencia especializada de Naciones Unidas."},
+{q:"2. El convenio fundacional de la OACI es:",a:["Chicago 1944","Varsovia 1929","Montreal 1999","Roma 1952"],c:0,e:"Convenio de Chicago."},
+{q:"3. La sede de la OACI se encuentra en:",a:["Nueva York","Ginebra","Montreal","París"],c:2,e:"Dato clásico."},
+{q:"4. La estructura principal de la OACI incluye:",a:["Asamblea, Consejo y Secretaría","Consejo y Comisión","Asamblea y Agencia","Consejo y Tribunal"],c:0,e:"Estructura básica."},
+{q:"5. Los Anexos OACI contienen:",a:["Recomendaciones no vinculantes","Normas y métodos recomendados","Leyes nacionales","Reglamentos europeos"],c:1,e:"SARPs."},
+
+{q:"6. El Anexo 11 regula:",a:["Meteorología","Servicios de tránsito aéreo","Cartas aeronáuticas","AIS"],c:1,e:"ATS."},
+{q:"7. El Anexo 15 regula:",a:["Servicios de información aeronáutica","Cartas","Licencias","Investigación de accidentes"],c:0,e:"AIS."},
+{q:"8. El Anexo 4 trata sobre:",a:["Aeródromos","Cartas aeronáuticas","Licencias","Operación de aeronaves"],c:1,e:"Cartografía."},
+{q:"9. Las SARPs se publican en:",a:["Documentos","Circulares","Anexos","AIP"],c:2,e:"En los Anexos."},
+{q:"10. Un Estado puede apartarse de un Anexo OACI:",a:["Nunca","Solo con autorización ONU","Declarando diferencias","Automáticamente"],c:2,e:"Mediante diferencias."},
+
+{q:"11. EUROCONTROL es:",a:["Agencia ONU","Organismo militar","Organización europea civil","Empresa privada"],c:2,e:"Gestión ATM europea."},
+{q:"12. Objetivo principal de EUROCONTROL:",a:["Control militar","Gestión de tráfico y capacidad","Certificación","Investigación"],c:1,e:"ATM europeo."},
+{q:"13. El Cielo Único Europeo (SES) busca:",a:["Eliminar fronteras políticas","Reducir fragmentación del espacio aéreo","Crear una aerolínea europea","Unificar matrículas"],c:1,e:"Objetivo clave."},
+{q:"14. SES fue impulsado por:",a:["OACI","EUROCONTROL","Comisión Europea","EASA"],c:2,e:"Iniciativa UE."},
+{q:"15. Reglamentos europeos se caracterizan por:",a:["Necesitan transposición","Son recomendaciones","Aplicación directa","Solo orientativos"],c:2,e:"Derecho UE."},
+
+{q:"16. EASA es:",a:["Proveedor de servicios","Agencia europea de seguridad aérea","Organismo ONU","Autoridad nacional"],c:1,e:"Agencia UE."},
+{q:"17. EASA se encarga principalmente de:",a:["Control ATC","Certificación y seguridad","Meteorología","AIS"],c:1,e:"Función central."},
+{q:"18. AESA es:",a:["Agencia europea","Autoridad española","Proveedor ATS","Empresa pública"],c:1,e:"Autoridad nacional."},
+{q:"19. ENAIRE es:",a:["Autoridad reguladora","Proveedor de servicios de navegación aérea","Agencia europea","Empresa privada"],c:1,e:"Proveedor SNA."},
+{q:"20. AIS depende en España de:",a:["AESA","ENAIRE","EASA","OACI"],c:1,e:"División AIS."},
+
+{q:"21. El AIP es:",a:["Un reglamento","Una publicación de información aeronáutica","Un NOTAM","Un manual OACI"],c:1,e:"Publicación permanente."},
+{q:"22. El ciclo AIRAC es de:",a:["14 días","28 días","56 días","90 días"],c:1,e:"Dato fijo."},
+{q:"23. NOTAM se usa para:",a:["Información permanente","Cambios temporales o urgentes","Reglamentos","Cartas base"],c:1,e:"Información urgente."},
+{q:"24. Un NOTAM sustituye al AIP:",a:["Siempre","Nunca","Solo temporalmente","En emergencias"],c:1,e:"No sustituye."},
+{q:"25. AIP España se publica en:",a:["Solo español","Solo inglés","Español e inglés","Francés"],c:2,e:"Bilingüe."},
+
+{q:"26. El derecho aeronáutico internacional es:",a:["Consuetudinario","Convencional","Mixto","Exclusivamente europeo"],c:2,e:"Mixto."},
+{q:"27. El Convenio de Varsovia regula:",a:["Seguridad operacional","Responsabilidad civil","Espacio aéreo","Licencias"],c:1,e:"Responsabilidad."},
+{q:"28. El Convenio de Montreal 1999 actualiza:",a:["Chicago","Varsovia","Roma","Tokio"],c:1,e:"Responsabilidad civil."},
+{q:"29. El espacio aéreo sobre el territorio de un Estado es:",a:["Libre","Soberano","Internacional","Militar"],c:1,e:"Principio básico."},
+{q:"30. El principio de soberanía aérea está en:",a:["Varsovia","Chicago","Montreal","Roma"],c:1,e:"Convenio de Chicago."},
+
+{q:"31. Los servicios ATS incluyen:",a:["ATC, FIS y ALRS","AIS y MET","CNS","Licencias"],c:0,e:"Definición ATS."},
+{q:"32. ALRS es:",a:["Alarma","Alerta y salvamento","Licencias","Información"],c:1,e:"Search and Rescue."},
+{q:"33. FIS proporciona:",a:["Control","Información y alertas","Separación","Autorizaciones"],c:1,e:"Servicio informativo."},
+{q:"34. ATC tiene como objetivo:",a:["Informar","Separar y ordenar tráfico","Publicar NOTAM","Certificar"],c:1,e:"Función principal."},
+{q:"35. CNS significa:",a:["Control Navigation System","Communication Navigation Surveillance","Central Navigation Service","Civil Navigation System"],c:1,e:"Siglas estándar."},
+
+{q:"36. CANSO es:",a:["Agencia UE","Asociación de proveedores SNA","Autoridad OACI","Empresa"],c:1,e:"Organización internacional."},
+{q:"37. CEAC es:",a:["Agencia ONU","Conferencia Europea de Aviación Civil","Empresa","Autoridad militar"],c:1,e:"Organismo europeo."},
+{q:"38. IATA representa:",a:["Estados","Fabricantes","Aerolíneas","Controladores"],c:2,e:"Asociación de aerolíneas."},
+{q:"39. IFALPA representa:",a:["Controladores","Pilotos","Ingenieros","Fabricantes"],c:1,e:"Federación de pilotos."},
+{q:"40. CIAIAC investiga:",a:["Incidentes ATM","Accidentes e incidentes","Sanciones","Licencias"],c:1,e:"Investigación técnica."},
+
+{q:"41. Una investigación de accidentes busca:",a:["Asignar culpa","Mejorar seguridad","Sancionar","Indemnizar"],c:1,e:"No es punitiva."},
+{q:"42. La normativa europea prevalece sobre la nacional cuando:",a:["El Estado decide","Existe conflicto","Nunca","Solo en seguridad"],c:1,e:"Principio de primacía."},
+{q:"43. Un reglamento UE entra en vigor:",a:["Tras transposición","Tras publicación DOUE","Con ley nacional","Con NOTAM"],c:1,e:"Aplicación directa."},
+{q:"44. Una directiva UE requiere:",a:["Aplicación directa","Transposición nacional","AIP","NOTAM"],c:1,e:"Diferencia clave."},
+{q:"45. La autoridad competente en seguridad aérea en España es:",a:["ENAIRE","AESA","EASA","CIAIAC"],c:1,e:"AESA."},
+
+{q:"46. El proveedor de servicios no puede:",a:["Prestar ATS","Publicar AIP","Regular","Operar sistemas"],c:2,e:"No regula."},
+{q:"47. La legislación aeronáutica busca prioritariamente:",a:["Eficiencia económica","Seguridad","Velocidad","Rentabilidad"],c:1,e:"Principio rector."},
+{q:"48. El incumplimiento de SARPs puede afectar:",a:["Solo al Estado","A la seguridad internacional","Solo a aerolíneas","No tiene efecto"],c:1,e:"Impacto global."},
+{q:"49. La armonización normativa persigue:",a:["Uniformidad absoluta","Compatibilidad operativa","Eliminar soberanía","Centralizar control"],c:1,e:"Clave OACI/UE."},
+{q:"50. La legislación aeronáutica es esencialmente:",a:["Estática","Flexible y evolutiva","Local","Inmutable"],c:1,e:"Se actualiza continuamente."}
+];
+
+let score=0, errors=0;
+const quiz=document.getElementById("quiz");
+
+questions.forEach(q=>{
+const div=document.createElement("div");
+div.className="question";
+div.innerHTML=`<p><b>${q.q}</b></p>`;
+const opts=document.createElement("div");
+opts.className="options";
+q.a.forEach((opt,j)=>{
+const b=document.createElement("button");
+b.innerText=String.fromCharCode(97+j)+") "+opt;
+b.onclick=()=>{
+if(b.classList.contains("correct")||b.classList.contains("wrong")) return;
+if(j===q.c){ b.classList.add("correct"); score++; }
+else{ b.classList.add("wrong"); errors++; opts.children[q.c].classList.add("correct"); }
+document.getElementById("score").innerText=`Aciertos: ${score} | Errores: ${errors}`;
+const exp=document.createElement("div");
+exp.className="explanation";
+exp.innerText=q.e;
+div.appendChild(exp);
+};
+opts.appendChild(b);
+});
+div.appendChild(opts);
+quiz.appendChild(div);
+});
+
+function finishTest(){
+const nota=Math.max(0, score - errors*0.33).toFixed(2);
+const final=document.getElementById("final");
+final.style.display="block";
+final.innerHTML=`<h2>Resultado final</h2><p><b>${nota} / 50</b></p><p><b>${nota>=25?"APROBADO":"SUSPENSO"}</b></p>`;
+}
+</script>
+</body>
+</html>
